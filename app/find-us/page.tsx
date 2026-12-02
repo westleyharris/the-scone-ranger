@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
+import { EventPhotos } from "@/components/EventPhotos";
 import { MarketDays, MarketStrip } from "@/components/MarketWeek";
 import { PageIntro } from "@/components/PageIntro";
 import { StockistList } from "@/components/PlaceList";
@@ -45,6 +46,8 @@ export default function FindUsPage() {
         </div>
         <MarketDays />
       </section>
+
+      <EventPhotos />
     </Container>
   );
 }

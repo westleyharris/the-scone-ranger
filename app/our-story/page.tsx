@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { BehindTheMask } from "@/components/BehindTheMask";
 import { Container } from "@/components/Container";
 import { Interview } from "@/components/Interview";
 import { PageIntro } from "@/components/PageIntro";
 import { Testimonies } from "@/components/Testimonies";
-import { about, story, testimonies } from "@/lib/content";
+import { story, testimonies } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Our Story",
@@ -20,14 +21,10 @@ export default function StoryPage() {
             {story.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <div className="space-y-6 border-t border-line pt-6">
-              {about.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
           </div>
           <Interview />
         </div>
+        <BehindTheMask />
       </Container>
       <Testimonies quotes={testimonies} />
     </>

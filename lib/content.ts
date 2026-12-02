@@ -37,6 +37,9 @@ export const venuesIntro =
 export const marketsIntro =
   "The Scone Ranger is participating in the following Farmers’ Markets during the 2026 season:";
 
+export const eventsIntro =
+  "Every so often the Scone Ranger rides out to a special event, too. At the Spokane Renaissance Faire, the scones come served in full costume.";
+
 export const stockists = [
   {
     city: "Spokane",
