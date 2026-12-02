@@ -4,7 +4,7 @@ import { Stitch } from "@/components/Marks";
 import { OrderEditor } from "@/components/OrderEditor";
 import { PageIntro } from "@/components/PageIntro";
 import { PriceBoard } from "@/components/PriceBoard";
-import { callLine, emailLine, orderHeading, site, wholesalePitch } from "@/lib/content";
+import { callLine, emailLine, miniScones, orderHeading, site, wholesalePitch } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -40,6 +40,10 @@ export default function ContactPage() {
               {emailLine}
             </a>
           </p>
+          <div className="rounded-[1.25rem] bg-paper p-6 ring-1 ring-line">
+            <p className="font-display text-2xl leading-snug text-ink">{miniScones.question}</p>
+            <p className="mt-3 leading-7 text-bark">{miniScones.detail}</p>
+          </div>
         </div>
 
         <div

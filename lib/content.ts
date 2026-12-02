@@ -237,6 +237,12 @@ export const featured = [
 export const orderHeading =
   "Contact The Scone Ranger with your order (6 scone minimum per flavor)";
 
+export const miniScones = {
+  question: "Did you know that The Scone Ranger offers mini scones?",
+  detail:
+    "They’re perfectly suited for weddings, bridal showers, baby showers, graduation parties, tea parties, birthday parties, holiday gatherings, and more.",
+} as const;
+
 export const volumeNote =
   "Ask about volume discounts. Larger orders are not charged at the full per-dozen price.";
 
