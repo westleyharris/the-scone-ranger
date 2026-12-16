@@ -13,7 +13,7 @@ export type Tier = {
   label: string;
   /** Per dozen. */
   price: number;
-  /** For exactly six, where that isn't half the dozen price. */
+  /** For a half dozen, where that isn't half the dozen price. */
   six?: number;
 };
 
@@ -78,9 +78,17 @@ export const emptyCustomer: Customer = {
   neededBy: "",
 };
 
+/** On the owners' price sheet at the cheese price, though the name doesn't say cheese. */
+const cheesePriced: readonly string[] = ["Greek Fetish", "Maple Bacon"];
+
+export function isCheesePriced(name: string) {
+  return cheesePriced.includes(name);
+}
+
 export function defaultTier(name: string) {
   if (/huckleberry/i.test(name)) return "huckleberry";
   if (/cheddar|cheese|feta|bleu/i.test(name) && !/cream cheese/i.test(name)) return "cheese";
+  if (isCheesePriced(name)) return "cheese";
   return "standard";
 }
 
@@ -93,10 +101,11 @@ export function tierFor(mode: OrderMode, id: string) {
   return tiers.find((tier) => tier.id === id) ?? tiers[0];
 }
 
+/** Full dozens at the dozen price, plus one half dozen at the six price: 18 standard is $50 + $30. */
 export function lineTotal(mode: OrderMode, line: OrderLine) {
-  const { price, six } = tierFor(mode, line.tier);
-  if (line.scones === MIN_SCONES && six !== undefined) return six;
-  return Math.round((price * line.scones) / 12);
+  const { price, six = price / 2 } = tierFor(mode, line.tier);
+  const dozens = Math.floor(line.scones / 12);
+  return dozens * price + (line.scones % 12 ? six : 0);
 }
 
 /** Free from two dozen scones up, counted across the whole slip. */
@@ -131,7 +140,7 @@ export function orderText(mode: OrderMode, lines: OrderLine[], customer: Custome
     orderHeading,
     "",
     mode === "wholesale" ? "Wholesale order" : "Scone order",
-    customer.cafe && mode === "wholesale" ? `Cafe: ${customer.cafe}` : "",
+    customer.cafe && mode === "wholesale" ? `Café: ${customer.cafe}` : "",
     `Name: ${customer.name}`,
     customer.phone ? `Phone: ${customer.phone}` : "",
     customer.email ? `Email: ${customer.email}` : "",

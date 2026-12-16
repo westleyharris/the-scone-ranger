@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { isSeasonal, quoteForFlavor } from "@/lib/content";
-import { defaultTier, MIN_SCONES, tierFor } from "@/lib/order";
+import { defaultTier, isCheesePriced, MIN_SCONES, tierFor } from "@/lib/order";
 import type { FlavorPhoto } from "@/lib/photo-types";
 import { Mask, Stitch } from "@/components/Marks";
 import { useOrder } from "@/components/OrderProvider";
@@ -126,7 +126,7 @@ export function FlavorPopup({
           <div className="flex flex-wrap items-center gap-2">
             {seasonal ? <Tag>Seasonal</Tag> : null}
             {savory ? <Tag>Savory</Tag> : null}
-            {label !== "Standard" ? <Tag>{label}</Tag> : null}
+            {label !== "Standard" && !isCheesePriced(name) ? <Tag>{label}</Tag> : null}
           </div>
 
           <h2 id={titleId} className="mt-3 font-display text-[2rem] leading-[1.05] text-ink sm:text-[2.35rem]">

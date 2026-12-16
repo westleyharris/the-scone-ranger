@@ -89,7 +89,7 @@ export function OrderEditor({ showIntro = true }: { showIntro?: boolean }) {
 
       {mode === "wholesale" ? (
         <label className="block text-sm font-semibold text-ink">
-          Cafe
+          Café
           <input
             value={customer.cafe}
             onChange={(event) => setCustomer({ cafe: event.target.value })}

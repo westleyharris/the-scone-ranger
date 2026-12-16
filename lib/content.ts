@@ -37,7 +37,7 @@ export const about = [
 ] as const;
 
 export const wholesalePitch =
-  "Wholesale pricing is available for coffee shops, restaurants, cafes, etc. If you might be interested in carrying and reselling Scone Ranger scones, please see our contact information at the Find Us tab to set up an appointment. We’ll be delighted with the opportunity to bring some samples.";
+  "Wholesale pricing is available for coffee shops, restaurants, cafés, etc. If you might be interested in carrying and reselling Scone Ranger scones, please see our contact information at the Find Us tab to set up an appointment. We’ll be delighted with the opportunity to bring some samples.";
 
 export const venuesIntro =
   "As of Spring 2026, Scone Ranger scones are available at the following venues:";
