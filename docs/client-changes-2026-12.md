@@ -18,7 +18,7 @@ From Evelyn's email. **(Q1)** etc. points to a question at the bottom.
 - [ ] 9. Remove the "With over 60 flavors..." text. Done on the Flavors page; the home page copy waits on Q8
 - [x] 10. Remove the per-dozen prices under flavors
 - [x] 11. Remove 7 flavors: Blackberry, Chocolate Orange, Hallowicious, Maple Nut, Peach Almond, Pumpkin Spice, Reese's
-- [x] 12. Add 3 flavors: Coconut Dream, Cinnamon Apple, Smoky Bacon 'n Bleu. For now Bleu is priced as cheese filled and all three show the mask instead of a photo (Q3, Q4)
+- [x] 12. Add 3 flavors: Coconut Dream, Cinnamon Apple, Smoky Bacon 'n Bleu. Cinnamon Apple has its photo; the other two show the mask for now, and Bleu is priced as cheese filled (Q3, Q4)
 - [x] 13. Rename Lemon Huckleberry to Huckleberry Lemonade
 - [x] 14. Mark as "Seasonal" on the Flavors page and order slip: Huckleberry, Huckleberry Lemonade, Pumpkin Cream Cheese, Gingerbread, Peppermint Bark, Egg Nog
 
@@ -47,7 +47,7 @@ For Evelyn:
 - Q1. How is 18 scones priced, and do two flavors of 6 count as a dozen? (Suggested: price each flavor on its own, so 18 standard = $50 + $30 = $80, and 6 + 6 of two flavors = $60)
 - Q2. What does 6 cost on a wholesale order? (Suggested: half the dozen price)
 - Q3. Is Smoky Bacon 'n Bleu a cheese-filled price? Does Huckleberry Lemonade keep the huckleberry price? (Suggested: yes to both)
-- Q4. Photos for the three new flavors?
+- Q4. Photos for the flavors still without one: Coconut Dream, Smoky Bacon 'n Bleu, Almond Poppy Seed, Cherry Almond, Egg Nog, Jalapeño Lemon, Pumpkin Cream Cheese
 - Q5. Is wholesale Sugar-free really $34, when Gluten-free and Cheese-filled are $36? (Suggested: use $34 as written)
 
 For Westley:
