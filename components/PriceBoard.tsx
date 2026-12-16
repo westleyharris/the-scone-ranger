@@ -1,5 +1,5 @@
-import { menuNote, volumeNote } from "@/lib/content";
-import { MIN_SCONES, retailTiers, wholesaleTiers } from "@/lib/order";
+import { deliveryNote, menuNote, smallSconesNote, volumeNote } from "@/lib/content";
+import { MIN_SCONES, retailTiers, wholesaleTiers, type Tier } from "@/lib/order";
 
 /**
  * Every price on one board, read from the same tiers the order slip uses,
@@ -17,9 +17,9 @@ export function PriceBoard() {
 
       <div className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-10">
         <PriceList title="Retail" tiers={retailTiers} />
-        <PriceList title="Coffee shops" tiers={wholesaleTiers} />
+        <PriceList title="Wholesale" tiers={wholesaleTiers} />
       </div>
-      <p className="mt-5 text-sm leading-6 text-bark">{menuNote}</p>
+      <p className="mt-5 text-sm leading-6 font-bold text-ink">{menuNote}</p>
 
       <dl className="price-facts">
         <div>
@@ -28,16 +28,14 @@ export function PriceBoard() {
         </div>
         <div>
           <dt>Delivery</dt>
-          <dd>$6, within 5 miles of downtown Spokane</dd>
+          <dd>{deliveryNote}</dd>
         </div>
         <div>
           <dt>Volume</dt>
           <dd>{volumeNote}</dd>
         </div>
       </dl>
-      <p className="mt-4 text-sm leading-6 text-bark">
-        Smaller sized scones are made to order. Ask for details and pricing.
-      </p>
+      <p className="mt-4 text-sm leading-6 font-bold text-ink">{smallSconesNote}</p>
     </section>
   );
 }
@@ -47,7 +45,7 @@ function PriceList({
   tiers,
 }: {
   title: string;
-  tiers: readonly { id: string; label: string; price: number }[];
+  tiers: readonly Tier[];
 }) {
   return (
     <div>

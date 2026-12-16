@@ -490,10 +490,9 @@ body {
   align-items: center;
   gap: 0.4em;
   margin-top: 0.62em;
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  font-size: 1.14em;
-  font-style: italic;
-  font-weight: 500;
+  font-family: var(--font-poster-text), Georgia, "Times New Roman", serif;
+  font-size: 1.06em;
+  font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -528,14 +527,14 @@ body {
 /* The rope oval, printed straight onto the sheet: no frame, the art's white drops out. */
 .wanted-photo {
   position: relative;
-  width: 58%;
+  width: 60%;
   margin: 0.7em auto 0;
 }
 
 /* Drawn on white to the art's geometry, so it multiplies into the paper like the ink. */
 .wanted-scene {
   position: absolute;
-  top: 17%;
+  top: 18.7%;
   left: -42%;
   width: 184%;
   max-width: none;
@@ -551,7 +550,7 @@ body {
   mix-blend-mode: multiply;
 }
 
-/* Tight under the stamp: the art carries its own white margin. */
+/* Tight under the oval: the art carries its own white margin. */
 .wanted-name {
   margin-top: 0.3em;
   font-family: var(--font-poster-typewriter), "Courier New", monospace;
@@ -561,7 +560,6 @@ body {
   white-space: nowrap;
 }
 
-/* Centred on the sheet; the scone sits off the corner below and left of the lines. */
 .wanted-reward {
   margin-top: 1.1em;
   padding-top: 0.85em;
@@ -595,37 +593,60 @@ body {
   margin-left: -0.1em;
 }
 
-/* Narrow enough that every line starts clear of the scone, balanced so they wrap evenly. */
+/* Balanced so the lines wrap evenly. */
 .wanted-reward-line {
-  max-width: 15em;
-  margin: 0.4em auto 0;
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  font-size: 1.22em;
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.25;
+  max-width: 19em;
+  margin: 0.5em auto 0;
+  font-family: var(--font-poster-text), Georgia, "Times New Roman", serif;
+  font-size: 1.12em;
+  font-weight: 600;
+  line-height: 1.35;
   text-wrap: balance;
 }
 
-/* Sits in front of the sheet, off its bottom-left corner. */
-.hero-scone {
-  position: absolute;
-  z-index: 2;
-  bottom: -3.4em;
-  left: -6.6em;
-  width: 13em;
-  max-width: none;
-  height: auto;
-  filter: drop-shadow(0 1.1em 0.85em rgba(42, 33, 28, 0.34));
-  pointer-events: none;
+/* The scone sits beside the buttons at every size, with the poster below it or to its right. */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
 }
 
-/* Phone-width poster: keep the small print legible and the scone on screen. */
-@container (max-width: 24rem) {
-  /* The page gutter is only ~1.5em here, so the scone moves in to stay on screen. */
+.hero-scone {
+  position: relative;
+  flex: 0 1 15.5rem;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.hero-scone-img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1rem 0.8rem rgba(42, 33, 28, 0.34));
+}
+
+/* Laid over the scone's lower edge. The -2deg is the poster's own tilt; the art carries the rest. */
+.hero-scone-label {
+  position: absolute;
+  bottom: -9%;
+  left: 17%;
+  width: 66%;
+  height: auto;
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 0.15rem 0.2rem rgba(42, 33, 28, 0.35));
+}
+
+/* The negative margin takes in the column gap, so the scone centres between buttons and poster. */
+@media (min-width: 1024px) {
+  .hero-actions {
+    align-items: flex-start;
+    gap: 0;
+    margin-top: 2rem;
+    margin-right: -5.5rem;
+  }
+
   .hero-scone {
-    left: -1.4em;
-    width: 11.5em;
+    margin-top: -0.75rem;
   }
 }
 
@@ -1538,6 +1559,17 @@ body {
   .flavor-chip:hover {
     box-shadow: inset 0 0 0 1px var(--ranger);
   }
+}
+
+/* "Seasonal" beside a flavor on the order slip. */
+.seasonal-mark {
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 0.65rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bark);
 }
 
 /* Contact prices: a menu board with dotted leaders, in the stitch dots used across the site. */

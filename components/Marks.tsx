@@ -6,11 +6,12 @@ export function Stitch({ className = "" }: { className?: string }) {
 
 /**
  * The Scone Ranger's mask, untied: solid, eyes cut out, ties hanging loose.
- * The viewBox is nudged down so the mask and ties sit centred in the box.
+ * Worn at a tilt, left side down. The viewBox is nudged down so the mask and ties
+ * sit centred in the box; the tilt swings the ties just past its edges.
  */
 export function Mask({ className = "h-8 w-8" }: { className?: string }) {
   return (
-    <svg viewBox="0 2.4 24 24" aria-hidden="true" className={className}>
+    <svg viewBox="0 2.4 24 24" aria-hidden="true" className={`-rotate-12 overflow-visible ${className}`}>
       <path
         fill="currentColor"
         fillRule="evenodd"

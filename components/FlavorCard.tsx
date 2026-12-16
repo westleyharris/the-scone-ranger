@@ -2,23 +2,14 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { defaultRetailTier, retailTiers } from "@/lib/order";
+import { isSeasonal } from "@/lib/content";
 import type { FlavorPhoto } from "@/lib/photo-types";
 import { FlavorPopup } from "@/components/FlavorPopup";
 import { Mask } from "@/components/Marks";
 import { useOrder } from "@/components/OrderProvider";
 
-function retailPrice(name: string) {
-  const tier = defaultRetailTier(name);
-  return retailTiers.find((item) => item.id === tier)?.price ?? retailTiers[0].price;
-}
-
 function isSavory(name: string) {
   return /cheddar|bacon|chive|garlic/i.test(name) || (/cheese/i.test(name) && !/cream cheese/i.test(name));
-}
-
-function isSeasonal(name: string) {
-  return /seasonal|egg nog|peppermint|pumpkin|gingerbread|hallowicious/i.test(name);
 }
 
 export function FlavorCard({
@@ -40,16 +31,9 @@ export function FlavorCard({
 }) {
   const [open, setOpen] = useState(false);
   const Heading = headingLevel;
-  const price = retailPrice(name);
   const savory = isSavory(name);
   const seasonal = isSeasonal(name);
-  const meta = [
-    `$${price} / dozen`,
-    savory ? "Savory" : null,
-    seasonal ? "Seasonal" : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  const meta = [savory ? "Savory" : null, seasonal ? "Seasonal" : null].filter(Boolean).join(" · ");
 
   return (
     <li
@@ -114,15 +98,17 @@ export function FlavorCard({
             {name}
           </button>
         </Heading>
-        <p
-          className={`mt-2.5 font-semibold tracking-[0.18em] text-bark uppercase ${
-            featured ? "text-[0.7rem] sm:text-[0.74rem]" : "text-[0.65rem] sm:text-[0.7rem]"
-          }`}
-        >
-          <button type="button" onClick={() => setOpen(true)} className="cursor-pointer tracking-[0.18em]">
-            {meta}
-          </button>
-        </p>
+        {meta ? (
+          <p
+            className={`mt-2.5 font-semibold tracking-[0.18em] text-bark uppercase ${
+              featured ? "text-[0.7rem] sm:text-[0.74rem]" : "text-[0.65rem] sm:text-[0.7rem]"
+            }`}
+          >
+            <button type="button" onClick={() => setOpen(true)} className="cursor-pointer tracking-[0.18em]">
+              {meta}
+            </button>
+          </p>
+        ) : null}
       </div>
 
       {open ? <FlavorPopup name={name} photo={photo} onClose={() => setOpen(false)} /> : null}

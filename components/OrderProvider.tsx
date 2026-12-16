@@ -1,11 +1,13 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { flavorNames } from "@/lib/content";
 import {
-  defaultRetailTier,
+  defaultTier,
   emptyCustomer,
   MIN_SCONES,
   normalizeScones,
+  retailTiers,
   type Customer,
   type OrderLine,
   type OrderMode,
@@ -46,6 +48,14 @@ function mergeLines(lines: OrderLine[]): OrderLine[] {
   return merged;
 }
 
+const menu: readonly string[] = flavorNames;
+
+/** Flavors renamed since some saved slips were written. */
+const renamed: Record<string, string> = {
+  "Egg Nog (Seasonal)": "Egg Nog",
+  "Lemon Huckleberry": "Huckleberry Lemonade",
+};
+
 function sanitize(value: unknown): Stored {
   if (!value || typeof value !== "object") return serverSnapshot;
   const parsed = value as Partial<Stored>;
@@ -59,7 +69,10 @@ function sanitize(value: unknown): Stored {
         );
         const scones = normalizeScones(raw);
         if (!Number.isFinite(raw) || raw < MIN_SCONES) return [];
-        return [{ name: line.name, tier: line.tier, scones, key: lineKey(line.name, line.tier) }];
+        const name = renamed[line.name] ?? line.name;
+        if (!menu.includes(name)) return [];
+        const tier = retailTiers.some((item) => item.id === line.tier) ? line.tier : defaultTier(name);
+        return [{ name, tier, scones, key: lineKey(name, tier) }];
       })
     : [];
   const customer = { ...emptyCustomer, ...(parsed.customer ?? {}) };
@@ -132,21 +145,10 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
       mode: stored.mode,
       lines: stored.lines,
       customer: stored.customer,
-      setMode: (next) => {
-        write({
-          ...stored,
-          mode: next,
-          lines: mergeLines(
-            stored.lines.map((line) => {
-              const tier = next === "wholesale" ? "standard" : defaultRetailTier(line.name);
-              return { ...line, tier, key: lineKey(line.name, tier) };
-            }),
-          ),
-        });
-      },
+      setMode: (mode) => write({ ...stored, mode }),
       setCustomer: (patch) => write({ ...stored, customer: { ...stored.customer, ...patch } }),
       addFlavor: (name, options) => {
-        const tier = stored.mode === "wholesale" ? "standard" : defaultRetailTier(name);
+        const tier = defaultTier(name);
         const key = lineKey(name, tier);
         const existing = stored.lines.find((line) => line.key === key);
         const lines = existing

@@ -14,6 +14,14 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+/** Home page hero. Our Story keeps the longer version below. */
+export const hero = {
+  headline: "If you’re not exactly a scone fan, then you’re the person we’re looking for…to try ours.",
+  support: "The Scone Ranger understands the reason why scones often get negative reviews:",
+  /** Ends the support line, in bold. */
+  supportPunch: "because they’re dry.",
+} as const;
+
 export const story = [
   "If you’re not exactly a scone fan, then you’re just exactly the person we’re looking for…to try ours. You see, The Scone Ranger understands and appreciates the reason that scones often get such negative reviews, because they’re DRY.",
   "His wife, Mrs. Scone Ranger, was once one of the pastry’s toughest critics. She understood that the traditional European scone was meant to be consumed with clotted cream and jam, and washed down with tea. And she wasn’t interested. So, he set out on a heroic mission to create the perfect scone…a scone to be desired for its tender texture and phenomenal flavor. And he succeeded. When she tasted his Orange Cranberry scone, it was love at first bite.",
@@ -29,7 +37,7 @@ export const about = [
 ] as const;
 
 export const wholesalePitch =
-  "We offer wholesale pricing to coffee shops, restaurants, cafes, etc. If you know of a coffee shop or other venue that might be interested in carrying Scone Ranger scones, please see our Contact Information to set up an appointment complete with plentiful samples.";
+  "Wholesale pricing is available for coffee shops, restaurants, cafes, etc. If you might be interested in carrying and reselling Scone Ranger scones, please see our contact information at the Find Us tab to set up an appointment. We’ll be delighted with the opportunity to bring some samples.";
 
 export const venuesIntro =
   "As of Spring 2026, Scone Ranger scones are available at the following venues:";
@@ -114,7 +122,7 @@ export const interviewUrl = "https://youtu.be/vmLuwuCTMSk";
 export const interviewEmbed = "https://www.youtube.com/embed/vmLuwuCTMSk";
 
 export const menuNote =
-  "Gluten-Free, Sugar-Free, and Vegan available upon request…";
+  "Gluten-Free, Sugar-Free, and Vegan available upon request";
 
 export const menuFollowup =
   "With over 60 flavors, we can’t possibly bring them all to the market at once. Watch The Scone Ranger on Facebook for weekly selections.";
@@ -123,7 +131,6 @@ export const flavorNames = [
   "Almond Joy",
   "Almond Poppy Seed",
   "Apple Pie",
-  "Blackberry",
   "Café Mocha",
   "Salted Caramel Scotchies",
   "Cherry Almond",
@@ -132,38 +139,35 @@ export const flavorNames = [
   "Chocolate Chip Mint",
   "Chocolate Peanut Butter",
   "Chocolate Peanut Butter Bliss",
-  "Chocolate Orange",
+  "Cinnamon Apple",
   "Cinnamon Roll",
   "Coconut Chocolate Chip",
-  "Egg Nog (Seasonal)",
+  "Coconut Dream",
+  "Egg Nog",
   "English Toffee",
   "Feta Dill",
   "German Sweet Chocolate",
   "Gingerbread",
-  "Hallowicious",
   "Greek Fetish",
   "Huckleberry",
+  "Huckleberry Lemonade",
   "Jalapeño Cheddar",
   "Jalapeño Lemon",
   "Jalapeño Lime",
   "Lemon Blueberry",
-  "Lemon Huckleberry",
   "Lemon Lavender",
   "Lemon Poppy Seed",
   "Maple Bacon",
-  "Maple Nut",
   "Maple Pecan",
   "Mixed Berry",
   "Orange Cranberry",
-  "Peach Almond",
   "Peanut Butter Chip",
   "Peppermint Bark",
   "Piña Colada",
   "Pumpkin Cream Cheese",
-  "Pumpkin Spice",
   "Raspberry",
   "Raspberry Lemonade",
-  "Reese’s",
+  "Smoky Bacon ’n Bleu",
   "Smoky Cheddar n' Chive",
   "Strawberry",
   "Strawberry Lemonade",
@@ -171,6 +175,19 @@ export const flavorNames = [
   "Triple Cheese Garlic",
   "Tropical Paradise",
 ] as const;
+
+const seasonalFlavors: readonly string[] = [
+  "Huckleberry",
+  "Huckleberry Lemonade",
+  "Pumpkin Cream Cheese",
+  "Gingerbread",
+  "Peppermint Bark",
+  "Egg Nog",
+];
+
+export function isSeasonal(name: string) {
+  return seasonalFlavors.includes(name);
+}
 
 export function flavorSlug(name: string) {
   return name
@@ -220,7 +237,7 @@ function foldText(value: string) {
 
 /** First testimony that names this flavor, if any. */
 export function quoteForFlavor(name: string) {
-  const bare = foldText(name.replace(/\s*\(seasonal\)\s*/i, " ").trim());
+  const bare = foldText(name);
   return testimonies.find((quote) => foldText(quote).includes(bare));
 }
 
@@ -233,6 +250,14 @@ export const featured = [
   "Raspberry",
   "Strawberry Lemonade",
 ] as const;
+
+/** Quick Add buttons on an empty order slip. Any names from flavorNames, in any order. */
+export const quickAdd: readonly (typeof flavorNames)[number][] = [
+  "Orange Cranberry",
+  "Lemon Blueberry",
+  "Maple Pecan",
+  "Huckleberry",
+];
 
 export const orderHeading =
   "Contact The Scone Ranger with your order (6 scone minimum per flavor)";
@@ -250,21 +275,10 @@ export const callLine = "Call or text: (509) 953-7343";
 
 export const emailLine = "Email: SconeRangerOrders@gmail.com";
 
-export const wholesalePrices =
-  "Coffee shops: Wholesale prices are $32/dozen for standard scones and $36/premium scones";
+export const deliveryNote =
+  "Delivery within 10 miles of downtown Spokane is free for orders of two dozen scones or more. Otherwise, it is $6.00 within the same distance.";
 
-export const retailHeading = "Retail prices:";
-
-export const retailLines = [
-  "Standard scones and Vegan scones are priced at $50/dozen",
-  "Gluten-free, cheese filled and sugar-free scones are $60/dozen",
-  "Huckleberry scones are priced at $75/dozen",
-] as const;
-
-export const deliveryFee = "Delivery fee: $6";
-
-export const deliveryDetail =
-  "(within a 5 mile radius of downtown Spokane) (Smaller sized scones made-to-order. Ask for details and pricing)";
+export const smallSconesNote = "Smaller sized scones are made to order. Ask for details and pricing.";
 
 export function mapsUrl(address: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;

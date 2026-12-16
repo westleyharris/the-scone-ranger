@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { Sancreek, Special_Elite } from "next/font/google";
+import { Besley, Sancreek, Special_Elite } from "next/font/google";
 
 /*
   Poster type, loaded here so only the home page pays for it. Both are free (Google Fonts,
   OFL / Apache) stand-ins until the client confirms the real fonts:
   - Sancreek, a spurred Western display face, for WANTED and REWARD, after the sticker's RANGER
   - Special Elite, a worn typewriter face, for the name, after the business card
+  - Besley, a Clarendon (the 1840s bold of handbills and wanted posters), for the small lines
 */
 const posterDisplay = Sancreek({
   subsets: ["latin"],
@@ -19,10 +20,15 @@ const posterTypewriter = Special_Elite({
   variable: "--font-poster-typewriter",
 });
 
+const posterText = Besley({
+  subsets: ["latin"],
+  weight: ["600"],
+  variable: "--font-poster-text",
+});
+
 /**
  * Home hero: The Scone Ranger on a letterpress WANTED broadside, hung from one nail.
- * Wording is the client's (November 2026 feedback). The Orange Cranberry scone
- * sits off the lower-left corner, below the centred reward.
+ * Wording is the client's (November 2026 feedback).
  * Every measure is in em off .wanted-wrap, so the lockup scales as one piece.
  *
  * Period art, both public domain (Wikimedia Commons), no credit required:
@@ -34,7 +40,7 @@ const posterTypewriter = Special_Elite({
 export function HeroPortrait() {
   return (
     <div className="hero-stage">
-      <div className={`wanted-wrap ${posterDisplay.variable} ${posterTypewriter.variable}`}>
+      <div className={`wanted-wrap ${posterDisplay.variable} ${posterTypewriter.variable} ${posterText.variable}`}>
         <figure className="wanted">
           <PosterSheet />
           <span className="wanted-nail" aria-hidden="true" />
@@ -48,12 +54,14 @@ export function HeroPortrait() {
 
           {/*
             Cropped from Dave's separated business-card art (scone-ranger-separated.jpeg)
-            to the rope oval and stamp. Its white ground multiplies away into the paper.
+            to the rope oval. The "Surprisingly moist scones" stamp covered its foot: the
+            shirt there comes from the business card (scone-ranger.jpg), the rope from the
+            oval's own top. The white ground multiplies away into the paper.
           */}
           <div className="wanted-photo">
             {/*
               Spokane Falls either side of the portrait. Built to this art's exact geometry:
-              it is blank wherever the rope oval and stamp sit, so it never shows through them.
+              it is blank wherever the rope oval sits, so it never shows through it.
             */}
             <Image
               src="/images/poster-spokane-falls.jpg"
@@ -66,10 +74,10 @@ export function HeroPortrait() {
               className="wanted-scene"
             />
             <Image
-              src="/images/scone-ranger-poster.jpg"
-              alt="The Scone Ranger: a pencil portrait of a smiling masked cowboy in a rope frame, stamped “Surprisingly moist scones”"
+              src="/images/scone-ranger-portrait.jpg"
+              alt="The Scone Ranger: a pencil portrait of a smiling masked cowboy in a rope frame"
               width={660}
-              height={941}
+              height={856}
               sizes="(min-width: 640px) 260px, 50vw"
               loading="eager"
               fetchPriority="high"
@@ -89,17 +97,6 @@ export function HeroPortrait() {
             </div>
           </figcaption>
         </figure>
-
-        <Image
-          src="/images/hero-orange-cranberry-cutout.png"
-          alt=""
-          aria-hidden="true"
-          width={1100}
-          height={824}
-          sizes="(min-width: 640px) 190px, 40vw"
-          loading="eager"
-          className="scone-arrive hero-scone"
-        />
       </div>
     </div>
   );

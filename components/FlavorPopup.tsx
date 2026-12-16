@@ -3,28 +3,14 @@
 import Image from "next/image";
 import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
-import { quoteForFlavor } from "@/lib/content";
-import { defaultRetailTier, MIN_SCONES, retailTiers } from "@/lib/order";
+import { isSeasonal, quoteForFlavor } from "@/lib/content";
+import { defaultTier, MIN_SCONES, tierFor } from "@/lib/order";
 import type { FlavorPhoto } from "@/lib/photo-types";
 import { Mask, Stitch } from "@/components/Marks";
 import { useOrder } from "@/components/OrderProvider";
 
-function retailPrice(name: string) {
-  const tier = defaultRetailTier(name);
-  return retailTiers.find((item) => item.id === tier)?.price ?? retailTiers[0].price;
-}
-
-function retailLabel(name: string) {
-  const tier = defaultRetailTier(name);
-  return retailTiers.find((item) => item.id === tier)?.label ?? retailTiers[0].label;
-}
-
 function isSavory(name: string) {
   return /cheddar|bacon|chive|garlic/i.test(name) || (/cheese/i.test(name) && !/cream cheese/i.test(name));
-}
-
-function isSeasonal(name: string) {
-  return /seasonal|egg nog|peppermint|pumpkin|gingerbread|hallowicious/i.test(name);
 }
 
 export function FlavorPopup({
@@ -39,8 +25,7 @@ export function FlavorPopup({
   const { addFlavor, lines, setOpen } = useOrder();
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
-  const price = retailPrice(name);
-  const label = retailLabel(name);
+  const { label } = tierFor("retail", defaultTier(name));
   const quote = quoteForFlavor(name);
   const savory = isSavory(name);
   const seasonal = isSeasonal(name);
@@ -148,10 +133,7 @@ export function FlavorPopup({
             {name}
           </h2>
           <Stitch className="mt-4 w-20 text-rope" />
-          <p className="mt-4 text-[0.72rem] font-semibold tracking-[0.22em] text-bark uppercase">
-            ${price} / dozen
-          </p>
-          <p className="mt-2 text-sm leading-6 text-bark">
+          <p className="mt-4 text-sm leading-6 text-bark">
             {MIN_SCONES} scone minimum per flavor
           </p>
 

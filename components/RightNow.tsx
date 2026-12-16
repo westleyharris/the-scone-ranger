@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import { site, stockists } from "@/lib/content";
+import { deliveryNote, site, stockists } from "@/lib/content";
 import { marketHours, monthName, nextMarketDay, seasonSpan, weekdayNames } from "@/lib/market-schedule";
 import { useOrder } from "@/components/OrderProvider";
 import { Directions, useSpokaneNow } from "@/components/Places";
@@ -88,7 +88,7 @@ export function RightNow() {
           Order direct
         </button>
         <p className="text-xs leading-5 text-paper/60">
-          Delivery within 5 miles of downtown Spokane is $6.
+          {deliveryNote}
           <br />
           Or call or text{" "}
           <a className="font-semibold text-paper underline decoration-rope/50 underline-offset-2 hover:decoration-rope" href={site.phoneHref}>

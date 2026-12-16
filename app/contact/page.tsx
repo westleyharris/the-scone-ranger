@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container } from "@/components/Container";
 import { Stitch } from "@/components/Marks";
 import { OrderEditor } from "@/components/OrderEditor";
@@ -16,6 +17,8 @@ export const metadata: Metadata = {
   then prices. From lg the slip moves to its own column beside the rest.
 */
 export default function ContactPage() {
+  const [pitchStart, pitchEnd] = wholesalePitch.split("Find Us");
+
   return (
     <Container className="py-12 sm:py-16 md:py-20">
       <PageIntro eyebrow="Wholesale and orders" title="Contact" />
@@ -59,7 +62,16 @@ export default function ContactPage() {
 
         <PriceBoard />
 
-        <p className="text-lg leading-8">{wholesalePitch}</p>
+        <p className="text-lg leading-8">
+          {pitchStart}
+          <Link
+            href="/find-us#contact"
+            className="underline decoration-ranger/30 underline-offset-4 hover:decoration-ranger"
+          >
+            Find Us
+          </Link>
+          {pitchEnd}
+        </p>
       </div>
     </Container>
   );

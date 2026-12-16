@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 import { FlavorBrowser } from "@/components/FlavorBrowser";
 import { PageIntro } from "@/components/PageIntro";
-import { menuFollowup, menuNote } from "@/lib/content";
+import { menuNote } from "@/lib/content";
 import { flavorPhotos } from "@/lib/photos";
 
 export const metadata: Metadata = {
@@ -14,8 +14,7 @@ export default function FlavorsPage() {
   return (
     <Container className="py-12 sm:py-16 md:py-20">
       <PageIntro eyebrow="The menu" title="Flavors">
-        <p>{menuNote}</p>
-        <p>{menuFollowup}</p>
+        <p className="text-xl font-bold text-ink sm:text-2xl sm:leading-9">{menuNote}</p>
       </PageIntro>
       <div className="mt-10">
         <FlavorBrowser photos={flavorPhotos()} />

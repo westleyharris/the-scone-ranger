@@ -2,11 +2,13 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { FlavorCard } from "@/components/FlavorCard";
 import { HeroPortrait } from "@/components/HeroPortrait";
+import { HeroScone } from "@/components/HeroScone";
 import { Eyebrow, Stitch } from "@/components/Marks";
 import { MarketList, StockistList } from "@/components/PlaceList";
 import {
   featured,
   findPrompt,
+  hero,
   marketsIntro,
   menuFollowup,
   site,
@@ -18,8 +20,6 @@ import { flavorPhotoFor } from "@/lib/photo-types";
 import { flavorPhotos } from "@/lib/photos";
 
 export default function Home() {
-  const [hook, ...rest] = story[0].split(" You see, ");
-  const support = `You see, ${rest.join(" You see, ")}`;
   const photos = flavorPhotos();
 
   return (
@@ -29,17 +29,22 @@ export default function Home() {
           <div>
             <Eyebrow>{site.place}</Eyebrow>
             <h1 className="mt-4 max-w-xl font-headline text-[1.85rem] leading-[1.16] text-ink sm:text-[2.65rem] sm:leading-[1.12] lg:text-[3.15rem]">
-              {hook}
+              {hero.headline}
             </h1>
             <Stitch className="mt-5 w-24 text-rope" />
-            <p className="mt-5 max-w-md text-base leading-7 text-bark sm:text-lg sm:leading-8">{support}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/flavors" className="btn btn-solid">
-                Flavors
-              </Link>
-              <Link href="/find-us" className="btn btn-line">
-                Find Us
-              </Link>
+            <p className="mt-5 max-w-md text-base leading-7 text-bark sm:text-lg sm:leading-8">
+              {hero.support} <strong className="font-bold whitespace-nowrap text-ink">{hero.supportPunch}</strong>
+            </p>
+            <div className="hero-actions">
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+                <Link href="/flavors" className="btn btn-solid">
+                  Flavors
+                </Link>
+                <Link href="/find-us" className="btn btn-line">
+                  Find Us
+                </Link>
+              </div>
+              <HeroScone />
             </div>
           </div>
           <div className="mx-auto w-full max-w-xl lg:max-w-none">
@@ -128,8 +133,8 @@ export default function Home() {
         <Container className="grid items-end gap-8 py-16 md:grid-cols-[minmax(0,1fr)_auto] md:py-20">
           <p className="max-w-3xl font-display text-3xl leading-snug md:text-[2.4rem]">{wholesalePitch}</p>
           <div className="flex flex-col items-start gap-4">
-            <Link href="/contact" className="btn btn-light">
-              Contact
+            <Link href="/find-us#contact" className="btn btn-light">
+              Find Us
             </Link>
             <a className="text-sm font-semibold text-paper underline decoration-paper/40 underline-offset-4" href={site.phoneHref}>
               {site.phoneDisplay}

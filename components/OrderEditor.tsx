@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { volumeNote } from "@/lib/content";
+import { deliveryNote, isSeasonal, volumeNote } from "@/lib/content";
 import {
+  deliveryCost,
   lineTotal,
   mailtoHref,
   MIN_SCONES,
@@ -14,8 +15,6 @@ import {
 import { FlavorPicker } from "@/components/FlavorPicker";
 import { useOrder } from "@/components/OrderProvider";
 import { useSpokaneNow } from "@/components/Places";
-
-const DELIVERY_FEE = 6;
 
 function subscribeToPointer(onChange: () => void) {
   const query = window.matchMedia("(pointer: coarse)");
@@ -42,6 +41,7 @@ export function OrderEditor({ showIntro = true }: { showIntro?: boolean }) {
   const canSend = lines.length > 0 && customer.name.trim().length > 0;
   const tiers = tiersFor(mode);
   const subtotal = slipTotal(mode, lines, false);
+  const deliveryFee = deliveryCost(lines);
   const today = now
     ? `${now.year}-${String(now.month).padStart(2, "0")}-${String(now.day).padStart(2, "0")}`
     : undefined;
@@ -69,8 +69,8 @@ export function OrderEditor({ showIntro = true }: { showIntro?: boolean }) {
       <div className="grid grid-cols-2 gap-1 rounded-full bg-foam p-1">
         {(
           [
-            ["retail", "My order"],
-            ["wholesale", "Coffee shop"],
+            ["retail", "My retail order"],
+            ["wholesale", "My wholesale order"],
           ] as const
         ).map(([value, label]) => (
           <button
@@ -103,7 +103,10 @@ export function OrderEditor({ showIntro = true }: { showIntro?: boolean }) {
           {lines.map((line) => (
             <li key={line.key} className="rounded-2xl bg-cream p-4 ring-1 ring-line">
               <div className="flex items-start justify-between gap-3">
-                <p className="font-display text-xl leading-tight text-ink">{line.name}</p>
+                <p className="font-display text-xl leading-tight text-ink">
+                  {line.name}{" "}
+                  {isSeasonal(line.name) ? <span className="seasonal-mark ml-1">Seasonal</span> : null}
+                </p>
                 <button
                   type="button"
                   onClick={() => removeLine(line.key)}
@@ -143,7 +146,7 @@ export function OrderEditor({ showIntro = true }: { showIntro?: boolean }) {
                   >
                     {tiers.map((tier) => (
                       <option key={tier.id} value={tier.id}>
-                        {tier.label} ${tier.price}
+                        {tier.label} ${tier.price}/dozen
                       </option>
                     ))}
                   </select>
@@ -244,7 +247,7 @@ export function OrderEditor({ showIntro = true }: { showIntro?: boolean }) {
             {delivery ? (
               <div className="flex justify-between gap-4">
                 <dt>Delivery</dt>
-                <dd className="text-ink">${DELIVERY_FEE}</dd>
+                <dd className="text-ink">{deliveryFee > 0 ? `$${deliveryFee}` : "Free"}</dd>
               </div>
             ) : null}
             <div className="mt-1.5 flex justify-between gap-4 border-t border-bark/15 pt-2 font-semibold text-ink">
@@ -253,7 +256,7 @@ export function OrderEditor({ showIntro = true }: { showIntro?: boolean }) {
             </div>
           </dl>
           <p className="mt-2 text-xs leading-5">
-            {delivery ? "Delivery is within 5 miles of downtown Spokane. " : null}
+            {delivery ? `${deliveryNote} ` : null}
             {volumeNote}
           </p>
         </div>

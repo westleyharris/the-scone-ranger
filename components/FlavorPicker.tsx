@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { featured, flavorNames } from "@/lib/content";
+import { flavorNames, isSeasonal, quickAdd as quickAddFlavors } from "@/lib/content";
 import { MIN_SCONES } from "@/lib/order";
 import { useOrder } from "@/components/OrderProvider";
 
@@ -72,7 +72,7 @@ export function FlavorPicker({ showQuickAdd = false }: { showQuickAdd?: boolean 
     }
   }
 
-  const quickAdd = featured.filter((name) => !onSlip.has(name));
+  const quickAdd = quickAddFlavors.filter((name) => !onSlip.has(name));
 
   return (
     <div>
@@ -123,7 +123,10 @@ export function FlavorPicker({ showQuickAdd = false }: { showQuickAdd?: boolean 
                   onMouseEnter={() => setActive(index)}
                   onClick={() => add(name)}
                 >
-                  <span className="min-w-0 truncate">{name}</span>
+                  <span className="min-w-0">
+                    {name}{" "}
+                    {isSeasonal(name) ? <span className="seasonal-mark ml-1">Seasonal</span> : null}
+                  </span>
                   <span className="flavor-picker-hint">{count ? `${count} on slip · +${MIN_SCONES}` : `+${MIN_SCONES}`}</span>
                 </li>
               );
@@ -140,7 +143,8 @@ export function FlavorPicker({ showQuickAdd = false }: { showQuickAdd?: boolean 
           <span className="text-xs font-semibold tracking-[0.16em] text-bark uppercase">Quick add</span>
           {quickAdd.map((name) => (
             <button key={name} type="button" onClick={() => add(name)} className="flavor-chip">
-              {name}
+              {name}{" "}
+              {isSeasonal(name) ? <em className="seasonal-mark">Seasonal</em> : null}
               <span aria-hidden="true">+</span>
             </button>
           ))}
