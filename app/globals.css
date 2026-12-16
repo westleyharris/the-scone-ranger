@@ -1338,6 +1338,64 @@ body {
 }
 
 /*
+  Our Story opening: the Scone Ranger stands behind the ledge at the foot of the band.
+  He rises into place once, without fading, so he is never missing if motion is off.
+*/
+.story-opening {
+  position: relative;
+  background:
+    radial-gradient(ellipse 34rem 26rem at var(--ranger-x, 50%) 72%, rgba(251, 246, 238, 0.95), transparent 72%),
+    color-mix(in srgb, var(--foam) 50%, var(--cream));
+}
+
+/* Dark ledge with a rope line under it, after the header's top edge and the footer's rules. */
+.story-opening::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 12px;
+  background:
+    linear-gradient(var(--ranger), var(--ranger)) top / 100% 5px no-repeat,
+    linear-gradient(var(--rope), var(--rope)) 0 9px / 100% 3px no-repeat;
+}
+
+.story-ranger {
+  align-self: end;
+  justify-self: center;
+  width: min(100%, 20rem);
+  overflow: hidden;
+}
+
+.story-ranger-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .story-opening {
+    --ranger-x: 73%;
+  }
+
+  .story-ranger {
+    justify-self: end;
+    width: min(100%, 27.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-ranger-img {
+    animation: ranger-rise 800ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  }
+}
+
+@keyframes ranger-rise {
+  from {
+    transform: translateY(22%);
+  }
+}
+
+/*
   Our Story: the couple behind the mask. The plate's columns put each name
   under its owner (Evelyn at about a third across, David at about seven tenths),
   and a small rope tab points up at each of them.
