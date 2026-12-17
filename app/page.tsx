@@ -25,7 +25,7 @@ export default function Home() {
   return (
     <>
       <section>
-        <Container className="grid items-center gap-12 py-10 sm:py-14 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-16 lg:py-20">
+        <Container className="grid items-center gap-5 py-10 sm:gap-8 sm:py-14 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-16 lg:py-20">
           <div>
             <Eyebrow>{site.place}</Eyebrow>
             <h1 className="mt-4 max-w-xl font-headline text-[1.85rem] leading-[1.16] text-ink sm:text-[2.65rem] sm:leading-[1.12] lg:text-[3.15rem]">
@@ -47,7 +47,8 @@ export default function Home() {
               <HeroScone />
             </div>
           </div>
-          <div className="mx-auto w-full max-w-xl lg:max-w-none">
+          {/* Until the two sit side by side, the portrait comes first: David wants to open on his logo. */}
+          <div className="mx-auto w-full max-w-xl max-lg:order-first lg:max-w-none">
             <HeroPortrait />
           </div>
         </Container>
